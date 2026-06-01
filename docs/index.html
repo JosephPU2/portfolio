@@ -1,0 +1,620 @@
+﻿<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>João Guilherme Padilha | Portfólio</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Anton&family=PT+Serif:ital,wght@0,400;0,700;1,400&family=Cabin:wght@400;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        /* ==========================================================================
+           1. VARIÁVEIS DE ESTILO - PALETA CHERRY BOMB (Saturada & Contrastante)
+           ========================================================================== */
+        :root {
+            --bg-color: #f1a5c2;          /* Rosa predominante do fundo do álbum */
+            --text-color: #111111;        /* Preto puro para traçados grossos e contornos */
+            --accent-orange: #ff5722;     /* Laranja vibrante */
+            --accent-cyan: #00bcd4;       /* Azul ciano marcante */
+            --card-bg: #ffffff;
+            --font-tarantino: 'Anton', sans-serif; 
+            --font-editorial: 'PT Serif', Georgia, serif;
+            --font-sans: 'Cabin', sans-serif;       
+        }
+
+        /* ==========================================================================
+           2. ESTILOS GERAIS & ESTÉTICA DE COLAGEM/DIAGRAMAÇÃO
+           ========================================================================== */
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            font-family: var(--font-sans);
+            overflow-x: hidden;
+            letter-spacing: 0.2px;
+            padding-top: 90px;
+        }
+
+        body::after {
+            content: "";
+            position: fixed;
+            top: 12px; left: 12px; right: 12px; bottom: 12px;
+            border: 4px solid var(--text-color);
+            pointer-events: none;
+            z-index: 10000;
+        }
+
+        h1, h2, h3, h4, .font-tarantino {
+            font-family: var(--font-tarantino);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            -webkit-text-stroke: 1px var(--text-color);
+        }
+
+        .font-editorial {
+            font-family: var(--font-editorial);
+        }
+
+        @keyframes cherryPop {
+            from {
+                opacity: 0;
+                transform: scale(0.9) rotate(-3deg);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1) rotate(0deg);
+            }
+        }
+
+        .animated-section {
+            animation: cherryPop 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+        }
+
+        .delay-1 { animation-delay: 0.15s; opacity: 0; }
+        .delay-2 { animation-delay: 0.3s; opacity: 0; }
+
+        /* Estilo de adesivo/recorte para as novas imagens */
+        .image-sticker {
+            background-color: #ffffff;
+            border: 4px solid var(--text-color);
+            padding: 12px;
+            box-shadow: 8px 8px 0px var(--text-color);
+            transition: transform 0.2s ease;
+        }
+        .image-sticker img {
+            width: 100%;
+            height: auto;
+            display: block;
+            border: 2px solid var(--text-color);
+            background-color: #e0e0e0; /* Cor de fundo caso a imagem suma */
+        }
+
+        /* ==========================================================================
+           3. NAVBAR COMPONENTE (Estilo Faixa Colada)
+           ========================================================================== */
+        .navbar {
+            background-color: var(--accent-cyan) !important;
+            border-bottom: 5px solid var(--text-color);
+            padding: 15px 0;
+            box-shadow: 0px 4px 0px var(--text-color);
+        }
+
+        .navbar-brand {
+            font-family: var(--font-tarantino);
+            font-size: 2.1rem;
+            color: var(--accent-orange) !important;
+            letter-spacing: 2px;
+            text-shadow: 3px 3px 0px var(--text-color);
+            -webkit-text-stroke: 1.5px var(--text-color);
+        }
+
+        .nav-link {
+            color: var(--text-color) !important;
+            font-family: var(--font-tarantino);
+            font-size: 1.2rem;
+            letter-spacing: 1px;
+            margin-left: 25px;
+            padding: 5px 10px !important;
+            border: 2px solid transparent;
+            transition: all 0.15s ease;
+        }
+
+        .nav-link:hover {
+            background-color: var(--accent-orange);
+            color: white !important;
+            border: 2px solid var(--text-color);
+            transform: rotate(-2deg);
+        }
+
+        /* ==========================================================================
+           4. HERO SECTION (Visual de Encarte de Álbum com Imagem Central)
+           ========================================================================== */
+        #hero {
+            padding: 100px 0 90px 0;
+            border-bottom: 5px solid var(--text-color);
+            background-color: #fffefb;
+            position: relative;
+        }
+
+        .hero-badge {
+            background-color: var(--accent-orange);
+            color: white;
+            font-family: var(--font-tarantino);
+            padding: 8px 20px;
+            font-size: 1.2rem;
+            letter-spacing: 2px;
+            display: inline-block;
+            margin-bottom: 25px;
+            border: 3px solid var(--text-color);
+            box-shadow: 5px 5px 0px var(--text-color);
+            transform: rotate(-2deg);
+        }
+
+        .hero-title {
+            font-size: 4.5rem;
+            line-height: 0.95;
+            margin-bottom: 25px;
+            color: var(--text-color);
+            text-shadow: 4px 4px 0px var(--accent-cyan);
+        }
+
+        .hero-title span {
+            color: var(--accent-orange);
+            display: block;
+            font-size: 5rem;
+            text-shadow: 4px 4px 0px var(--text-color);
+        }
+
+        .hero-lead {
+            font-family: var(--font-editorial);
+            font-size: 1.3rem;
+            color: #111111;
+            line-height: 1.6;
+            background: #f1a5c2;
+            padding: 15px;
+            border: 3px solid var(--text-color);
+            box-shadow: 4px 4px 0px var(--text-color);
+            margin-bottom: 35px;
+        }
+
+        .btn-cinema-primary {
+            background-color: var(--accent-orange);
+            color: white;
+            font-family: var(--font-tarantino);
+            font-size: 1.3rem;
+            letter-spacing: 1px;
+            padding: 14px 40px;
+            border: 3px solid var(--text-color);
+            border-radius: 0;
+            box-shadow: 5px 5px 0px var(--text-color);
+            transition: all 0.1s ease;
+        }
+
+        .btn-cinema-primary:hover {
+            background-color: var(--accent-cyan);
+            color: var(--text-color);
+            transform: translate(-3px, -3px);
+            box-shadow: 8px 8px 0px var(--text-color);
+        }
+
+        .btn-cinema-secondary {
+            background-color: var(--accent-cyan);
+            color: var(--text-color);
+            font-family: var(--font-tarantino);
+            font-size: 1.3rem;
+            letter-spacing: 1px;
+            padding: 14px 40px;
+            border: 3px solid var(--text-color);
+            border-radius: 0;
+            box-shadow: 5px 5px 0px var(--text-color);
+            transition: all 0.1s ease;
+        }
+
+        .btn-cinema-secondary:hover {
+            background-color: var(--accent-orange);
+            color: white;
+            transform: translate(-3px, -3px);
+            box-shadow: 8px 8px 0px var(--text-color);
+        }
+
+        /* ==========================================================================
+           5. PROJETOS EM GRADE (Blocos de Quadrinhos e Posters)
+           ========================================================================== */
+        #projetos {
+            padding: 90px 0;
+            border-bottom: 5px solid var(--text-color);
+        }
+
+        .section-header-box {
+            text-align: center;
+            margin-bottom: 70px;
+        }
+
+        .section-title {
+            font-size: 3.5rem;
+            display: inline-block;
+            background-color: var(--accent-cyan);
+            color: var(--text-color);
+            padding: 12px 35px;
+            border: 4px solid var(--text-color);
+            box-shadow: 8px 8px 0px var(--text-color);
+            transform: rotate(1deg);
+        }
+
+        .card-projeto {
+            background-color: var(--card-bg);
+            border: 4px solid var(--text-color);
+            border-radius: 0;
+            box-shadow: 7px 7px 0px var(--text-color);
+            transition: all 0.15s ease;
+            height: 100%;
+        }
+
+        .row.g-5 > div:nth-child(odd) .card-projeto {
+            transform: rotate(-1deg);
+        }
+        .row.g-5 > div:nth-child(even) .card-projeto {
+            transform: rotate(1deg);
+        }
+
+        .card-projeto:hover {
+            transform: scale(1.02) rotate(0deg) !important;
+            box-shadow: 12px 12px 0px var(--accent-orange);
+        }
+
+        /* Área interna do poster adaptada para conter imagem ou cor de fundo */
+        .poster-block {
+            height: 280px;
+            border-bottom: 4px solid var(--text-color);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .poster-block img {
+            position: absolute;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            object-fit: cover; /* Faz a imagem preencher o topo do card perfeitamente */
+            z-index: 1;
+        }
+
+        .poster-title {
+            font-family: var(--font-tarantino);
+            font-size: 2.5rem;
+            color: var(--text-color);
+            line-height: 1;
+            text-shadow: 3px 3px 0px white;
+            z-index: 2; /* Garante que o texto fique por cima da imagem */
+            background: rgba(255, 255, 255, 0.85); /* Fundo sutil para o texto não sumir na foto */
+            padding: 10px;
+            border: 2px solid var(--text-color);
+        }
+
+        .color-skydream { background-color: #ff5722; } 
+        .color-pai-filho { background-color: #00bcd4; } 
+        .color-pendulo { background-color: #ffb300; }   
+
+        .card-body-cinema {
+            padding: 25px;
+            background-color: #fff;
+        }
+
+        .badge-cinema {
+            background-color: var(--text-color) !important;
+            color: white !important;
+            border-radius: 0;
+            font-family: var(--font-tarantino);
+            font-size: 0.95rem;
+            padding: 6px 14px;
+            letter-spacing: 1px;
+            margin-bottom: 15px;
+            display: inline-block;
+            border: 2px solid var(--text-color);
+        }
+
+        .project-title {
+            font-size: 1.8rem;
+            margin-bottom: 8px;
+            color: var(--text-color);
+            -webkit-text-stroke: 0px;
+        }
+
+        .project-meta {
+            font-family: var(--font-editorial);
+            font-style: italic;
+            color: var(--accent-orange);
+            font-weight: bold;
+            margin-bottom: 15px;
+        }
+
+        .project-desc {
+            font-size: 1rem;
+            color: #222222;
+            line-height: 1.6;
+        }
+
+        /* ==========================================================================
+           6. SOBRE MIM (Visual de Fanzine Estilo Doodle)
+           ========================================================================== */
+        #sobre {
+            padding: 90px 0;
+            background-color: #fffefb;
+            border-bottom: 5px solid var(--text-color);
+        }
+
+        .about-frame {
+            border: 4px solid var(--text-color);
+            background-color: var(--accent-orange);
+            height: 100%;
+            min-height: 380px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 10px 10px 0px var(--text-color);
+            position: relative;
+            transform: rotate(-2deg);
+        }
+
+        .about-frame::before {
+            content: "CHERRY DIRECTOR";
+            position: absolute;
+            top: 20px;
+            font-family: var(--font-tarantino);
+            font-size: 1.3rem;
+            letter-spacing: 3px;
+            color: white;
+            text-shadow: 2px 2px 0px var(--text-color);
+        }
+
+        .about-frame-inner {
+            font-family: var(--font-tarantino);
+            font-size: 4.5rem;
+            color: var(--accent-cyan);
+            line-height: 0.85;
+            text-align: center;
+            text-shadow: 4px 4px 0px var(--text-color);
+            -webkit-text-stroke: 2px var(--text-color);
+        }
+
+        .about-bio-text {
+            font-family: var(--font-editorial);
+            font-size: 1.3rem;
+            line-height: 1.8;
+            color: var(--text-color);
+            background: #fff;
+            padding: 15px;
+            border: 3px solid var(--text-color);
+            box-shadow: 5px 5px 0px var(--accent-cyan);
+            margin-bottom: 20px;
+        }
+
+        /* ==========================================================================
+           7. CONTATO COMPONENTE & FOOTER
+           ========================================================================== */
+        #contato {
+            padding: 90px 0 130px 0;
+            background-color: var(--bg-color);
+        }
+
+        .contact-card {
+            background-color: #ffffff;
+            border: 4px solid var(--text-color);
+            padding: 50px;
+            box-shadow: 12px 12px 0px var(--text-color);
+            text-align: center;
+            transform: rotate(1deg);
+        }
+
+        .contact-title {
+            font-size: 3rem;
+            margin-bottom: 35px;
+            color: var(--accent-orange);
+            text-shadow: 3px 3px 0px var(--text-color);
+        }
+
+        .contact-item {
+            margin-bottom: 20px;
+        }
+
+        .contact-btn-link {
+            display: inline-block;
+            background-color: var(--accent-cyan);
+            border: 3px solid var(--text-color);
+            color: var(--text-color);
+            font-family: var(--font-tarantino);
+            font-size: 1.4rem;
+            padding: 15px 30px;
+            text-decoration: none;
+            width: 100%;
+            max-width: 400px;
+            box-shadow: 5px 5px 0px var(--text-color);
+            transition: all 0.1s ease;
+        }
+
+        .contact-btn-link:hover {
+            background-color: var(--accent-orange);
+            color: white;
+            transform: translate(-3px, -3px);
+            box-shadow: 8px 8px 0px var(--text-color);
+        }
+
+        footer {
+            background-color: var(--text-color);
+            color: white;
+            padding: 35px 0;
+            font-family: var(--font-tarantino);
+            letter-spacing: 2px;
+            font-size: 1rem;
+            border-top: 5px solid var(--accent-orange);
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar navbar-expand-lg navbar-light fixed-top">
+        <div class="container">
+            <a class="navbar-brand" href="#hero">J. G. PADILHA</a>
+            <button class="navbar-toggler text-dark" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation" style="border: 3px solid var(--text-color); border-radius: 0; background: white;">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+                <ul class="navbar-nav">
+                    <li class="nav-item">
+                        <a class="nav-link" href="#hero">Início</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#projetos">Projetos</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#sobre">Sobre Mim</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#contato">Contato</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <section id="hero" class="d-flex align-items-center animated-section">
+        <div class="container">
+            <div class="row align-items-center justify-content-center g-5">
+                
+                <div class="col-lg-5 order-lg-1 order-2">
+                    <div class="image-sticker" style="transform: rotate(-3deg);">
+                        <img src="muvefic.png" alt="Arte Inicial João Guilherme Padilha" class="img-fluid">
+                    </div>
+                </div>
+
+                <div class="col-lg-7 order-lg-2 order-1 text-center text-lg-start">
+                    <span class="hero-badge">Cineasta / Escritor / Poeta</span>
+                    <h1 class="hero-title">João Guilherme <span>Padilha</span></h1>
+                    <p class="hero-lead">
+                        "Amante do cinema analógico, movido pela ambição da grande tela e criador de universos literários complexos empacotados in narrativas marcantes."
+                    </p>
+                    <div class="d-flex justify-content-center justify-content-lg-start gap-4 flex-wrap">
+                        <a href="#projetos" class="btn btn-cinema-primary">Portfólio de Obras</a>
+                        <a href="#contato" class="btn btn-cinema-secondary">Iniciar Conexão</a>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <section id="projetos" class="animated-section delay-1">
+        <div class="container">
+            <div class="section-header-box">
+                <h2 class="section-title">Obras & Produções</h2>
+            </div>
+            
+            <div class="row g-5">
+                <div class="col-lg-4 col-sm-6">
+                    <div class="card card-projeto">
+                        <div class="poster-block color-skydream">
+                        <img src="skydream.png" alt="Logo da SKYDREAM.INC">
+                            <div class="poster-title">SKYDREAM<br>INC.</div>
+                        </div>
+                        <div class="card-body-cinema">
+                            <span class="badge-cinema">Livro</span>
+                            <h3 class="project-title">SkyDream Inc.</h3>
+                            <div class="project-meta">Lançamento em 2026</div>
+                            <p class="project-desc">Uma rede rádio fictícia reúne os relatos de seus ouvintes e transforma um livro reflexivo e repleto de contos.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-lg-4 col-sm-6">
+                    <div class="card card-projeto">
+                        <div class="poster-block color-pai-filho d-flex align-items-center justify-content-center" style="padding: 25px;">
+                            <img src="michaels.png" alt="Título Tal Pai, Tal Filho" style="max-width: 135%; max-height: 135%; width: 2000px; height: 2000px;object-fit: contain; z-index: 5; filter: drop-shadow(4px 4px 0px var(--text-color));">
+                        </div>
+                        <div class="card-body-cinema">
+                            <span class="badge-cinema">Curta-Metragem</span>
+                            <h3 class="project-title">Tal Pai, Tal Filho</h3>
+                            <div class="project-meta">Lançamento em 2026</div>
+                            <p class="project-desc">Michael Barbosa relata sua vida solitária de humanos, tendo como única companhia seu cágado tigre d'água.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-lg-4 col-sm-12 mx-auto">
+                    <div class="card card-projeto">
+                        <div class="poster-block color-pendulo">
+                         <img src="pendulo.png" alt="Capa de Pendulo do destino">
+                            <div class="poster-title">PÊNDULO DO<br>DESTINO</div>
+                        </div>
+                        <div class="card-body-cinema">
+                            <span class="badge-cinema">Livro</span>
+                            <h3 class="project-title">Pêndulo do Destino</h3>
+                            <div class="project-meta">Publicado em 2024</div>
+                            <p class="project-desc">Gustavo Freeman é um homem pobre de Bordeaux, na França, traumatizado pela sua infância nas ruas como mendigo, que, quando adulto, tenta sobreviver de salário mínimo em um trabalho meia boca. Pensando que sua vida não tinha como piorar, descobre que o seu irmão, que a muito tempo não o via, está endividado com uma máfia francesa e que irá cobrar do Gustavo para pagar a dívida. Encurralado por essa máfia, o pobre homem de Bordeaux encontra um misterioso relógio com as capacidades de controlar o tempo. Determinado de volta no tempo, Gustavo decide impedir que sua vida seja miserável.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="sobre" class="animated-section delay-2">
+        <div class="container">
+            <div class="row align-items-center g-5">
+                <div class="col-md-5">
+                    <div class="about-frame">
+                        <div class="about-frame-inner">
+                            JOÃO<br>GUI<br>LHER<br>ME
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-7">
+                    <h2 class="text-dark mb-4" style="font-size: 3rem; text-shadow: 2px 2px 0px var(--accent-cyan);">A Biografia</h2>
+                    <p class="about-bio-text">
+                        Sou um jovem amante de cinema com uma grande ambição de se tornar um grande Diretor de Cinema. Minha trajetória transita pelo dinamismo do audiovisual e pela solidez da palavra escrita. 
+                    </p>
+                    <p class="about-bio-text">
+                        Trabalhei ativamente em um pequeno canal de conteúdos cômicos no Youtube, experiência que moldou meu entendimento prático sobre cortes, ritmo e conexão com o público. Expandindo os horizontes das telas, atualmente estou desenvolvendo diversos livros escritos, explorando histórias intrigantes e crônicas reflexivas sobre o tempo e a existência.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="contato">
+        <div class="container">
+            <div class="row justify-content-center">
+                <div class="col-lg-8">
+                    <div class="contact-card">
+                        <h2 class="contact-title">Corte! Vamos Conversar?</h2>
+                        <p class="font-editorial mb-4" style="font-size: 1.3rem; font-weight: bold;">Para roteiros, direções, parcerias editoriais ou um bom café sobre cinema:</p>
+                        
+                        <div class="d-flex flex-column align-items-center gap-3">
+                            <div class="contact-item w-100">
+                                <a href="mailto:josephpu2779@gmail.com" class="contact-btn-link">
+                                    josephpu2779@gmail.com
+                                </a>
+                            </div>
+                            <div class="contact-item w-100">
+                                <a href="https://instagram.com/muve_fiction" target="_blank" class="contact-btn-link" style="background-color: var(--accent-orange); color: white;">
+                                    @muve_fiction
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="text-center">
+        <div class="container">
+            <p class="mb-0">© 2026 JOÃO GUILHERME PADILHA. TODOS OS DIREITOS RESERVADOS.</p>
+            <span style="font-size: 0.85rem; color: var(--accent-cyan); letter-spacing: 1px;">DESIGN INSPIRADO NA ESTÉTICA CHERRY BOMB - TYLER, THE CREATOR</span>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
